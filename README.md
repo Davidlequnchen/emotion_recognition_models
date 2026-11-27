@@ -1,6 +1,6 @@
 # Emotion recognition models
 
-Versioned model files for [emotion_recognition](https://github.com/Davidlequnchen/emotion_recognition).
+Versioned model files for the speech emotion recognition benchmark.
 This repository contains all eight models' original cards, configurations, tokenizers, required offline model
 code, licences, and a checksum manifest. Weight bytes are GitHub Release attachments, not Git or Git LFS objects.
 
@@ -23,17 +23,15 @@ parts of the current weight in parallel. All weights require about 64 GB of fina
 of additional space while assembling the largest file. Model dependencies are installed separately by the main
 project.
 
-After a new clone of the main project:
+After a new clone of the main project, run from its root:
 
 ```bash
-git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/Davidlequnchen/emotion_recognition.git
-cd emotion_recognition
-python3 emotion_recognition/scripts/common/setup_models.py
+python3 emotion_recognition_benchmark/scripts/common/setup_models.py
 ```
 
 A normal `git clone` does not initialize submodules; the setup script initializes this model submodule when
 needed. Git does not download Release attachments automatically: the final Python command downloads them.
-The optional shallow-clone flags avoid retrieving the old SER-weight history in the main repository. Existing machines should `git pull` and run the same setup command. A leftover local `models/` directory is
+Existing machines should `git pull` and run the same setup command. A leftover local `models/` directory is
 preserved as a backup and verified weights are reused, so they are not downloaded again.
 
 ## Company certificates
@@ -47,7 +45,7 @@ chain`, install native trust-store support once in that same environment (Python
 
 ```bash
 python -m pip install truststore
-python emotion_recognition/scripts/common/setup_models.py
+python emotion_recognition_benchmark/scripts/common/setup_models.py
 ```
 
 The setup command above runs from the main repository root. When using this repository alone, rerun
@@ -57,7 +55,7 @@ The setup command above runs from the main repository root. When using this repo
 If the company CA is not installed in the OS store, or Python is older than 3.10, obtain its CA PEM bundle from IT:
 
 ```bash
-python emotion_recognition/scripts/common/setup_models.py --ca-bundle "/path/to/company-ca.pem"
+python emotion_recognition_benchmark/scripts/common/setup_models.py --ca-bundle "/path/to/company-ca.pem"
 ```
 
 `SSL_CERT_FILE=/path/to/company-ca.pem` is also supported. If pip itself needs the company certificate, use
@@ -98,7 +96,7 @@ research project, not a new model trained by this repository owner.
 - Download caches, compiled files, previous 90 MiB Git-transfer parts, and redundant original Vox-Profile Whisper
   weights are omitted. The original files on the maintainer's machine are preserved.
 
-The main repository pins this repository as the `emotion_recognition/models` submodule. Updating model versions
+The main project pins this repository as its `emotion_recognition_benchmark/models` submodule. Updating model versions
 requires an explicit new manifest/release and submodule revision; ordinary `git pull` does not replace weights or
 silently select the latest upstream release.
 
